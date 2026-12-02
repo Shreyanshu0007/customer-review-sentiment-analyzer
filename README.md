@@ -29,12 +29,13 @@ Negative recall 0.14, Neutral recall 0.07, Positive recall 1.00
 Logistic Regression, balanced model, with class_weight balanced:
 Accuracy 80.48%, Precision 91.92%, Recall 80.48%, F1 85.11%
 Accuracy went down, but the model now tries to find Negative and Neutral reviews too.
+Note: models/logistic_regression_sentiment.pkl is the balanced model, saved after the first model, and the Streamlit app uses this balanced model.
 
 ## Business Insights
 Most customers are happy, about 93% Positive. The first model guessed Positive almost every time, so it missed most Negative reviews. The balanced model is better for a real shop, because finding unhappy customers is the main job. In the Streamlit app, a happy review gives Positive in a green box, and an unhappy review gives Negative in a red box, after the balanced fix.
 
 ## How to Run the App
-pip install streamlit
+pip install -r requirements.txt
 streamlit run app.py
 
 ## Tools Used
