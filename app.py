@@ -4,6 +4,8 @@ import re
 import nltk
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
+nltk.download('stopwords')
+nltk.download('wordnet')
 tfidf = joblib.load("models/tfidf_vectorizer.pkl")
 model = joblib.load("models/logistic_regression_sentiment.pkl")
 stop_words = set(stopwords.words('english'))
