@@ -7,14 +7,13 @@ from nltk.stem import WordNetLemmatizer
 import os
 from google import genai
 
-client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
-
 nltk.download('stopwords')
 nltk.download('wordnet')
 tfidf = joblib.load("models/tfidf_vectorizer.pkl")
 model = joblib.load("models/logistic_regression_sentiment.pkl")
 stop_words = set(stopwords.words('english'))
 lemmatizer = WordNetLemmatizer()
+
 def clean_text(text):
     text = text.lower()
     text = re.sub(r'[^a-z\s]', '', text)
@@ -23,6 +22,7 @@ def clean_text(text):
     return ' '.join(words)
 
 def get_llm_explanation(review_text, sentiment):
+    client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
     prompt = f"Explain in one simple line why this customer review is {sentiment}. Review: {review_text}"
     response = client.models.generate_content(
         model="gemini-3.5-flash-lite",
@@ -39,13 +39,13 @@ if st.button("Predict Sentiment"):
     review_tfidf = tfidf.transform([cleaned_review])
     prediction = model.predict(review_tfidf)
     if prediction[0] == 'Positive':
-     st.success(f"Predicted Sentiment: {prediction[0]}")
+        st.success(f"Predicted Sentiment: {prediction[0]}")
     elif prediction[0] == 'Negative':
-     st.error(f"Predicted Sentiment: {prediction[0]}")
+        st.error(f"Predicted Sentiment: {prediction[0]}")
     else:
-     st.warning(f"Predicted Sentiment: {prediction[0]}")
+        st.warning(f"Predicted Sentiment: {prediction[0]}")
     try:
-     explanation = get_llm_explanation(review, prediction[0])
-     st.info(explanation)
+        explanation = get_llm_explanation(review, prediction[0])
+        st.info(explanation)
     except Exception:
-     st.info("LLM explanation is not available right now.")
+        st.info("LLM explanation is not available right now.")
