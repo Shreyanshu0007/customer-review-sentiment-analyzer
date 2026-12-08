@@ -4,6 +4,11 @@ import re
 import nltk
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
+import os
+from google import genai
+
+client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+
 nltk.download('stopwords')
 nltk.download('wordnet')
 tfidf = joblib.load("models/tfidf_vectorizer.pkl")
@@ -16,6 +21,14 @@ def clean_text(text):
     words = text.split()
     words = [lemmatizer.lemmatize(word) for word in words if word not in stop_words]
     return ' '.join(words)
+
+def get_llm_explanation(review_text, sentiment):
+    prompt = f"Explain in one simple line why this customer review is {sentiment}. Review: {review_text}"
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt
+    )
+    return response.text
 
 st.title("AI-Powered Customer Review Sentiment Analyzer")
 st.write("Type a product review below, and get Positive, Neutral, or Negative sentiment from the Logistic Regression model.")
@@ -31,3 +44,8 @@ if st.button("Predict Sentiment"):
      st.error(f"Predicted Sentiment: {prediction[0]}")
     else:
      st.warning(f"Predicted Sentiment: {prediction[0]}")
+    try:
+     explanation = get_llm_explanation(review, prediction[0])
+     st.info(explanation)
+    except Exception:
+     st.info("LLM explanation is not available right now.")
