@@ -4,7 +4,7 @@
 A shop wants to know if its customers are happy or unhappy from their reviews, so it can fix problems fast, instead of reading thousands of reviews by hand.
 
 ## Dataset
-Datafiniti Consumer Reviews of Amazon Products, from Kaggle. Over 34,000 reviews for Amazon products like Kindle and Fire TV Stick. After cleaning, about 27,870 reviews were used. Columns used: name, reviews.rating, reviews.text. Sentiment was made from rating: 4-5 Positive, 3 Neutral, 1-2 Negative.
+Datafiniti Consumer Reviews of Amazon Products, from Kaggle. 34,627 reviews for Amazon products like Kindle and Fire TV Stick. After cleaning, about 27,870 reviews were used. Columns used: name, reviews.rating, reviews.text. Sentiment was made from rating: 4-5 Positive, 3 Neutral, 1-2 Negative.
 
 ## Live App
 https://customer-review-sentiment-analyzer-shreyanshu.streamlit.app/
